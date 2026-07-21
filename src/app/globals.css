@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wa-bg-app: #111b21;
+  --color-wa-bg-panel: #202c33;
+  --color-wa-bg-panel-header: #202c33;
+  --color-wa-bg-hover: #2a3942;
+  --color-wa-bg-active: #2a3942;
+  --color-wa-bg-chat: #0b141a;
+  --color-wa-bg-input: #2a3942;
+  --color-wa-bg-bubble-out: #005c4b;
+  --color-wa-bg-bubble-in: #202c33;
+  --color-wa-green-primary: #00a884;
+  --color-wa-green-bright: #25d366;
+  --color-wa-teal-link: #53bdeb;
+  --color-wa-text-primary: #e9edef;
+  --color-wa-text-secondary: #8696a0;
+  --color-wa-text-time: #667781;
+  --color-wa-border: #313d44;
+  --color-wa-icon: #aebac1;
+  --color-wa-blue-tick: #53bdeb;
+  --color-wa-unread: #06cf9c;
+  --font-sans: "Segoe UI", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-wa-bg-app);
+  color: var(--color-wa-text-primary);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #374045 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #374045;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-bg-pattern {
+  background-color: var(--color-wa-bg-chat);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23ffffff' fill-opacity='0.028'%3E%3Cpath d='M20 20h4v4h-4zM40 10h3v3h-3zM60 30h4v4h-4zM80 15h3v3h-3zM15 50h4v4h-4zM50 55h3v3h-3zM75 60h4v4h-4zM30 75h3v3h-3zM90 80h4v4h-4zM10 90h3v3h-3z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+}
+
+.typing-dot {
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+
+.bubble-tail-out::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -8px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid var(--color-wa-bg-bubble-out);
+  border-right: 8px solid transparent;
+}
+
+.bubble-tail-in::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid var(--color-wa-bg-bubble-in);
+  border-left: 8px solid transparent;
+}
