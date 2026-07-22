@@ -24,3 +24,25 @@ export interface Chat {
   isMuted: boolean;
   isGroup: boolean;
 }
+
+export interface StatusUpdate {
+  id: string;
+  name: string;
+  avatar: string;
+  time: string;
+  viewed: boolean;
+  hasUpdate: boolean;
+}
+
+export type CallType = "voice" | "video";
+export type CallDirection = "incoming" | "outgoing";
+
+export interface CallLog {
+  id: string;
+  name: string;
+  avatar: string;
+  type: CallType;
+  direction: CallDirection;
+  missed: boolean;
+  time: string;
+}
